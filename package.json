@@ -1,0 +1,48 @@
+{
+  "name": "atlas-yassify",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Gives every token on your Atlas VTT maps some pizzazz.",
+  "license": "AGPL-3.0-only",
+  "author": "Fabian Urbanek",
+  "type": "module",
+  "scripts": {
+    "build": "cross-env NODE_ENV=production vite build",
+    "dev": "vite build --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run lint && npm run test && npm run build"
+  },
+  "dependencies": {
+    "@radix-ui/react-slider": "^1.6.1",
+    "@radix-ui/react-slot": "^1.2.4",
+    "@radix-ui/react-tooltip": "^1.4.1",
+    "clsx": "^2.1.1",
+    "framer-motion": "^14.14.0",
+    "lucide-react": "^1.77.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "^3.7.1"
+  },
+  "devDependencies": {
+    "@testing-library/react": "16.3.3",
+    "@types/node": "^22.19.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "cross-env": "^10.1.0",
+    "eslint": "^10.15.0",
+    "eslint-plugin-obsidianmd": "^0.6.0",
+    "jsdom": "^26.1.0",
+    "obsidian": "^1.14.4",
+    "sass": "^1.108.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "^8.72.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "module": "ESNext",
+    "target": "ES2022",
+    "noEmit": true,
+    "moduleResolution": "Bundler",
+    "isolatedModules": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    // ES2023 is what the oldest web views Atlas runs in have (iPadOS 16.4, Chromium 110).
+    "lib": ["DOM", "DOM.Iterable", "ES2023"],
+    "skipLibCheck": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "jsx": "react-jsx",
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "types": ["node"],
+    // The Atlas parts under `atlas/` import each other from Atlas' `src/`.
+    "paths": {
+      "src/*": ["./atlas/src/*"]
+    }
+  },
+  "include": ["main.ts", "src/**/*.ts", "src/**/*.tsx", "atlas/**/*.ts", "atlas/**/*.tsx", "atlas/**/*.mts", "tests/**/*.ts", "tests/**/*.tsx", "*.mts", "build/**/*.mts"]
+}
