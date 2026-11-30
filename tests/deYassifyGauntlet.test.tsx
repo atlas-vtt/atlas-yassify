@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { confirmDeYassify } from '../src/deYassify/confirmDeYassify';
+import { closeDeYassifyDialogs, confirmDeYassify } from '../src/deYassify/confirmDeYassify';
 import { DE_YASSIFY_FAIL_CHANCE, DE_YASSIFY_STALL_MS } from '../src/deYassify/DeYassifyGauntlet';
 import { dealRound } from '../src/deYassify/mimicCaptcha';
 
@@ -138,4 +138,13 @@ it('now and then just fails at the security check, and Yassify stays on', async 
   expect(screen.queryByText('Hey, this is taking quite a while. Do you want to continue?')).toBeNull();
   await press('OK');
   await expect(result).resolves.toBe(false);
+});
+
+it('closes as a No when the plugin unloads while the gauntlet is open, and leaves no dialog behind', async () => {
+  const result = confirmDeYassify({ deal: chestsOnly });
+  await act(async () => {});
+  expect(document.querySelector('.atlas-de-yassify-dialog')).not.toBeNull();
+  await act(async () => { closeDeYassifyDialogs(); });
+  await expect(result).resolves.toBe(false);
+  expect(document.querySelector('.atlas-de-yassify-dialog')).toBeNull();
 });

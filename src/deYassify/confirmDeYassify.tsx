@@ -6,6 +6,14 @@ import { DeYassifyGauntlet } from './DeYassifyGauntlet';
 import type { DealRound } from './MimicCaptcha';
 import bowPicture from '../../assets/bow.webp';
 
+/** The close of each gauntlet still open, so unloading the plugin takes them with it. */
+const openGauntlets = new Set<(deYassify: boolean) => void>();
+
+/** Closes every open gauntlet as a No: the plugin is unloading, and its dialog must not outlive it. */
+export function closeDeYassifyDialogs(): void {
+  for (const close of [...openGauntlets]) close(false);
+}
+
 /**
  * Runs the de-yassify gauntlet in an Atlas dialog. True only once the GM got through all of it; any No, the close
  * button, a press beside the dialog or Escape keeps Yassify on.
@@ -22,10 +30,12 @@ export function confirmDeYassify({ random, deal }: { random?: () => number; deal
     function close(deYassify: boolean): void {
       if (done) return;
       done = true;
+      openGauntlets.delete(close);
       root.unmount();
       shell.root.remove();
       resolve(deYassify);
     }
+    openGauntlets.add(close);
     shell.root.addEventListener('click', (event) => {
       if (event.target === shell.root) close(false);
     });

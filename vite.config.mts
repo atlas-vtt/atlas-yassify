@@ -31,9 +31,11 @@ export default defineConfig({
     rolldownOptions: {
       external: ['obsidian', 'electron', ...builtinModules],
       output: {
-        banner: '/*! Atlas Yassify — Copyright (C) 2026 Fabian Urbanek\n * SPDX-License-Identifier: AGPL-3.0-only\n */',
+        banner: '/*! Atlas Yassify — Copyright (C) 2026 Fabian Urbanek\n * SPDX-License-Identifier: AGPL-3.0-only\n * Source code and licence: https://github.com/atlas-vtt/atlas-yassify\n * Third-party components retain their own licenses:\n * https://github.com/atlas-vtt/atlas-yassify/blob/main/THIRD_PARTY_NOTICES.md\n */',
         exports: 'default',
         codeSplitting: false,
+        // Vite 8 drops legal comments from a minified bundle: keep the banner above and the licences of bundled code.
+        comments: { legal: true },
         entryFileNames: 'main.js',
         assetFileNames: (asset) => (asset.names.some((name) => name.endsWith('.css')) ? 'styles.css' : '[name][extname]'),
       },

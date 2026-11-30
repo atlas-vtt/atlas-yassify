@@ -1,6 +1,6 @@
 {
   "name": "atlas-yassify",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Gives every token on your Atlas VTT maps some pizzazz.",
   "license": "AGPL-3.0-only",

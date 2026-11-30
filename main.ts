@@ -5,6 +5,7 @@ import { showNotice } from 'src/app/ui/notice';
 import tokenProps from './assets/token-yassify.webp';
 import type { AtlasApi } from 'src/app/api/apiTypes';
 import { API_READY_EVENT, API_UNLOAD_EVENT, atlasApiOf, readAtlasApi } from './src/atlasConnection';
+import { closeDeYassifyDialogs } from './src/deYassify/confirmDeYassify';
 import { dressTokens } from './src/dressTokens';
 import { YassifySwitch } from './src/yassifySwitch';
 import { t } from './src/i18n';
@@ -46,6 +47,7 @@ export default class AtlasYassify extends Plugin {
   }
 
   onunload(): void {
+    closeDeYassifyDialogs();
     this.disconnect();
     this.uninstallDomHost?.();
     this.uninstallDomHost = null;
