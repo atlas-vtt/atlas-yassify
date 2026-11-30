@@ -1,8 +1,8 @@
 {
   "name": "atlas-yassify",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
-  "description": "Gives every token on your Atlas VTT maps some pizzazz.",
+  "description": "Give every token on your Atlas VTT maps some pizzazz with a bow, fresh nails and a big tumbler.",
   "license": "AGPL-3.0-only",
   "author": "Fabian Urbanek",
   "type": "module",

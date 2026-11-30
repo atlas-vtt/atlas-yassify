@@ -12,7 +12,7 @@ When Atlas and Atlas Yassify do not fit together, Atlas Yassify says so once and
 
 Open Atlas' **Appearance settings** and switch on **Yassify**. Each device keeps its own choice.
 
-Turning it off again takes some convincing.
+Turning it off again takes some convincing. If you would rather skip that, turn off Atlas Yassify under **Settings → Community plugins**: every bow, nail and tumbler goes at once.
 
 ## Privacy
 

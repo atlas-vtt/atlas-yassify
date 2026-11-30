@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- The README says how to take every prop away at once: turn the plugin off in Obsidian's settings.
+
 ## 0.1.1
 
 - Turning Atlas Yassify off in Obsidian's settings while the de-yassify dialog is open now closes the dialog too.
