@@ -3,8 +3,8 @@ import { installDomHost } from 'src/app/host/dom';
 import { pluginDomHost } from 'src/app/plugin/host/dom';
 import { showNotice } from 'src/app/ui/notice';
 import tokenProps from './assets/token-yassify.webp';
-import type { AtlasApi } from 'src/app/api/apiTypes';
 import { API_READY_EVENT, API_UNLOAD_EVENT, atlasApiOf, readAtlasApi } from './src/atlasConnection';
+import { signIn } from './src/companionSignIn';
 import { closeDeYassifyDialogs } from './src/deYassify/confirmDeYassify';
 import { dressTokens } from './src/dressTokens';
 import { YassifySwitch } from './src/yassifySwitch';
@@ -18,8 +18,10 @@ const TOKEN_PROPS = { image: tokenProps, span: 1.3 };
 
 /** Atlas Yassify: every token on Atlas VTT's maps wears a bow, shows off its nails and holds a tumbler. */
 export default class AtlasYassify extends Plugin {
-  private api: AtlasApi | null = null;
-  private undress: (() => void) | null = null;
+  /** The API Atlas handed out last, fitting or not. */
+  private connected: unknown = undefined;
+  private takeBack: (() => void)[] = [];
+  private unloaded = false;
   private warned = false;
   private uninstallDomHost: (() => void) | null = null;
 
@@ -29,17 +31,20 @@ export default class AtlasYassify extends Plugin {
     const yassify = new YassifySwitch(this.app);
     const { workspace } = this.app;
     const connect = (value: unknown): void => {
-      const api = readAtlasApi(value);
-      if (api === this.api) return;
+      // Obsidian still calls a layout-ready callback of a plugin turned off before the layout was ready.
+      if (this.unloaded || value === this.connected) return;
       this.disconnect();
+      this.connected = value;
+      const api = readAtlasApi(value);
       if (api === 'mismatch') {
         if (!this.warned) showNotice(t('atlasMismatch'));
         this.warned = true;
-        return;
+      } else if (api) {
+        this.takeBack.push(dressTokens(api, yassify, TOKEN_PROPS));
       }
-      if (!api) return;
-      this.api = api;
-      this.undress = dressTokens(api, yassify, TOKEN_PROPS);
+      // An Atlas this plugin does not fit still shows it in the updates window, with the release that fits. Last, so
+      // nothing that goes wrong with it keeps the props from the tokens or on them.
+      this.takeBack.push(signIn(value));
     };
     this.registerEvent(workspace.on(API_READY_EVENT, connect));
     this.registerEvent(workspace.on(API_UNLOAD_EVENT, () => this.disconnect()));
@@ -47,6 +52,7 @@ export default class AtlasYassify extends Plugin {
   }
 
   onunload(): void {
+    this.unloaded = true;
     closeDeYassifyDialogs();
     this.disconnect();
     this.uninstallDomHost?.();
@@ -54,8 +60,7 @@ export default class AtlasYassify extends Plugin {
   }
 
   private disconnect(): void {
-    this.undress?.();
-    this.undress = null;
-    this.api = null;
+    for (const undo of this.takeBack.splice(0)) undo();
+    this.connected = undefined;
   }
 }
