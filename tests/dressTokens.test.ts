@@ -46,10 +46,15 @@ it('adds the switch, and the props while it is on, and takes both back', () => {
   expect(removeOverlay).toHaveBeenCalledTimes(2);
 });
 
-it('takes only the API version it was built for', () => {
+it('takes every API from 0.1 to the end of major 1, and none that lacks what it calls', () => {
   const { api } = atlas();
-  expect(readAtlasApi(api)).toBe(api);
-  expect(readAtlasApi({ ...api, apiVersion: { major: 0, minor: 2 } })).toBe('mismatch');
-  expect(readAtlasApi({ apiVersion: { major: 0, minor: 1 } })).toBe('mismatch');
+  const at = (major: number, minor: number): unknown => readAtlasApi({ ...api, apiVersion: { major, minor } });
+  for (const [major, minor] of [[0, 1], [0, 3], [0, 12], [1, 0], [1, 7]] as const) expect(at(major, minor), `${major}.${minor}`).toMatchObject({ apiVersion: { major, minor } });
+  for (const [major, minor] of [[0, 0], [2, 0], [0, -1], [0, 1.5]] as const) expect(at(major, minor), `${major}.${minor}`).toBe('mismatch');
+  // `currentApi`, where Atlas names it, counts before the version kept for older plugins.
+  expect(readAtlasApi({ ...api, apiVersion: { major: 0, minor: 3 }, currentApi: { major: 2, minor: 0 } })).toBe('mismatch');
+  expect(readAtlasApi({ ...api, apiVersion: undefined, currentApi: { major: 1, minor: 0 } })).toMatchObject({ currentApi: { major: 1 } });
+  expect(readAtlasApi({ ...api, tokens: {} })).toBe('mismatch');
+  expect(readAtlasApi({ ...api, apiVersion: undefined })).toBe('mismatch');
   expect(readAtlasApi(undefined)).toBeNull();
 });

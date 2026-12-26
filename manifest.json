@@ -1,7 +1,7 @@
 {
   "id": "atlas-yassify",
   "name": "Atlas Yassify",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "minAppVersion": "1.8.7",
   "description": "Give every token on your Atlas VTT maps some pizzazz with a bow, fresh nails and a big tumbler.",
   "author": "Fabian Urbanek",

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3
+
+- Yassify works with Atlas VTT 0.23 and later again, and an update of Atlas no longer turns it off.
+- From Atlas VTT 0.25 on, Atlas' updates window shows Yassify too: what is new in it, and whether a newer version is out.
+
 ## 0.1.2
 
 - The README says how to take every prop away at once: turn the plugin off in Obsidian's settings.
